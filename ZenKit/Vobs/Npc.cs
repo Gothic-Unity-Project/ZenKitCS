@@ -270,7 +270,7 @@ namespace ZenKit.Vobs
 		void RemoveTalent(int i);
 		void SetTalent(int i, ITalent talent);
 		void AddTalent(ITalent talent);
-		IItem GetItem(int i);
+		IItem? GetItem(int i);
 		void ClearItems();
 		void RemoveItem(int i);
 		void SetItem(int i, IItem item);
@@ -708,6 +708,10 @@ namespace ZenKit.Vobs
 
 		public int ItemCount => (int)Native.ZkNpc_getItemCount(Handle);
 
+		/// <summary>
+		///     Skips empty items, so an item's position in this list can differ from its position in the save.
+		///     Use <see cref="ItemCount"/> and <see cref="GetItem"/> when positions matter.
+		/// </summary>
 		public List<IItem> Items
 		{
 			get
@@ -716,7 +720,8 @@ namespace ZenKit.Vobs
 
 				for (var i = 0; i < ItemCount; ++i)
 				{
-					items.Add(GetItem(i));
+					var item = GetItem(i);
+					if (item != null) items.Add(item);
 				}
 
 				return items;
@@ -729,9 +734,10 @@ namespace ZenKit.Vobs
 		}
 
 
-		public IItem GetItem(int i)
+		public IItem? GetItem(int i)
 		{
-			return new Item(Native.ZkObject_takeRef(Native.ZkNpc_getItem(Handle, (ulong)i)));
+			var val = Native.ZkObject_takeRef(Native.ZkNpc_getItem(Handle, (ulong)i));
+			return val == UIntPtr.Zero ? null : new Item(val);
 		}
 
 		public void ClearItems()
