@@ -1591,10 +1591,11 @@ namespace ZenKit
         [DllImport(DllName)]
         public static extern void ZkCutscenePlayer_setLastProcessHour(UIntPtr slf, int val);
 
-        [DllImport(DllName)]
+        // The C API exports these two without the second "r".
+        [DllImport(DllName, EntryPoint = "ZkSkyContoller_new")]
         public static extern UIntPtr ZkSkyController_new();
 
-        [DllImport(DllName)]
+        [DllImport(DllName, EntryPoint = "ZkSkyContoller_del")]
         public static extern void ZkSkyController_del(UIntPtr slf);
 
         [DllImport(DllName)]
