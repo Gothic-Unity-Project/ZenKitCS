@@ -4016,10 +4016,22 @@ namespace ZenKit
         public static extern void ZkNpc_setAiVars(UIntPtr slf, int[] vars, ulong len);
 
         [DllImport(DllName)]
-        public static extern IntPtr ZkNpc_getPacked(UIntPtr slf, ulong i);
+        public static extern ulong ZkNpc_getPackedItemCount(UIntPtr slf, ulong category);
 
         [DllImport(DllName)]
-        public static extern void ZkNpc_setPacked(UIntPtr slf, ulong i, [MarshalAs(UnmanagedType.CustomMarshaler, MarshalTypeRef = typeof(GothicStringMarshaller))] string v);
+        public static extern void ZkNpc_getPackedItem(UIntPtr slf, ulong category, ulong i, out IntPtr instance, out int amount);
+
+        [DllImport(DllName)]
+        public static extern void ZkNpc_clearPackedItems(UIntPtr slf, ulong category);
+
+        [DllImport(DllName)]
+        public static extern void ZkNpc_removePackedItem(UIntPtr slf, ulong category, ulong i);
+
+        [DllImport(DllName)]
+        public static extern void ZkNpc_setPackedItem(UIntPtr slf, ulong category, ulong i, [MarshalAs(UnmanagedType.CustomMarshaler, MarshalTypeRef = typeof(GothicStringMarshaller))] string instance, int amount);
+
+        [DllImport(DllName)]
+        public static extern void ZkNpc_addPackedItem(UIntPtr slf, ulong category, [MarshalAs(UnmanagedType.CustomMarshaler, MarshalTypeRef = typeof(GothicStringMarshaller))] string instance, int amount);
 
         [DllImport(DllName)]
         public static extern UIntPtr ZkNpcTalent_new();
